@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seahawks Defense Explorer v3 — Every Snap, Charted, Game by Game</title>
+<meta name="description" content="Every 2026 Seattle Seahawks defensive snap through Week 10: a game-tape view of all 10 games (every snap charted, click to inspect), play-by-play EPA, target map, pressure charting, player cards and cross-checked team totals. Open source, built from nflverse and Pro Football Reference data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">2026 Seattle Seahawks &middot; Defense &middot; Weeks 1&ndash;10</p>
+    <h1>Seahawks Defense Explorer <span class="v3">v3</span></h1>
+    <p class="sub">Every defensive snap, charted &mdash; now with the game tape. All
+    <strong id="snapCount">585</strong> scrimmage plays Seattle's defense faced in its first
+    10 games: pick a game and walk the tape snap by snap, or search, filter and chart the
+    whole season. Cross-checked against Pro Football Reference. Record: <strong>6&ndash;4</strong>.</p>
+    <p class="coverage" id="coverageNote"></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-label="Headline numbers">
+    <div class="tiles" id="tiles"></div>
+    <p class="note">Tiles marked PFR are the cross-checked team totals from v1 (Pro Football
+    Reference). Tiles marked nflverse are computed from play-by-play across all 32 defenses.</p>
+  </section>
+
+  <section id="gametape">
+    <h2>Game tape</h2>
+    <p class="lede">Pick a game and watch the defense's afternoon unfold, snap by snap.
+    Every bar is one defensive snap in game order, charted by defensive EPA
+    (positive = good for Seattle). Click any snap to inspect it &mdash; down &amp; distance,
+    field position, the official play description and its EPA &mdash; or jump straight to
+    the game's biggest stop and biggest loss.</p>
+    <div class="btnrow" id="gtBtns"></div>
+    <div class="card">
+      <div id="gtHead"></div>
+      <div id="gtChart"></div>
+      <div id="gtDetail"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Weekly EPA trend</h2>
+    <p class="lede">Defensive EPA per play by week (lower is better for the defense).
+    The 2025 line is the same weeks of last season, from the same play-by-play source.</p>
+    <div class="card"><div id="epaChart"></div>
+    <div class="legend"><span class="sw sw26"></span> 2026 &nbsp; <span class="sw sw25"></span> 2025 &nbsp; <span class="sw sw0"></span> League-average (0.00)</div>
+    <div id="epaTable"></div></div>
+  </section>
+
+  <section>
+    <h2>Situational splits</h2>
+    <p class="lede">Where this defense wins and where it bends. EPA/play and offensive success
+    rate allowed, from all 585 scrimmage plays. The honest blemish is here too: fourth down.</p>
+    <div class="grid" id="splits"></div>
+  </section>
+
+  <section>
+    <h2>Target map</h2>
+    <p class="lede">All 306 pass attempts with a recorded target location, plotted by direction
+    and air yards. Seattle's deep ball defense is the story: mid and deep throws go nowhere.</p>
+    <div class="card">
+      <div class="btnrow" id="targetBtns">
+        <button data-t="all" class="on">All throws</button>
+        <button data-t="comp">Completions</button>
+        <button data-t="inc">Incompletions</button>
+        <button data-t="int">Interceptions</button>
+      </div>
+      <div id="targetMap"></div>
+      <div id="targetGrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pressure &amp; pass rush</h2>
+    <p class="lede">Sacks and QB hits by game from play-by-play, plus Pro Football Reference
+    charting (via nflverse) for pressures, hurries, knockdowns and blitzes. PFR credits this
+    defense with 108 pressures &mdash; a 30.2% pressure rate, with a 26.0% blitz rate.</p>
+    <div class="card"><div id="rushChart"></div></div>
+    <div class="card"><h3>Pressure leaders</h3><div id="pressureTable"></div></div>
+  </section>
+
+  <section>
+    <h2>Play explorer</h2>
+    <p class="lede">Every snap, searchable. Filter by game, down, quarter, field zone, score
+    situation or play type &mdash; or search the official play description.</p>
+    <div class="card">
+      <div class="filters" id="playFilters">
+        <label>Game <select id="fWeek"><option value="">All games</option></select></label>
+        <label>Down <select id="fDown"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Quarter <select id="fQtr"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Field zone <select id="fZone"><option value="">Any</option><option>Backed up (own 1-20)</option><option>Own half</option><option>Opponent half</option><option>Red zone</option></select></label>
+        <label>Score <select id="fScore"><option value="">Any</option><option>SEA leads 9+</option><option>SEA leads 1-8</option><option>Tied</option><option>SEA trails 1-8</option><option>SEA trails 9+</option></select></label>
+        <label>Type <select id="fType"><option value="">Any</option><option value="pass">Pass</option><option value="run">Run</option></select></label>
+        <label>Big plays only <select id="fEvent"><option value="">All plays</option><option value="sack">Sacks</option><option value="int">Interceptions</option><option value="takeaway">Takeaways</option><option value="tdenied">Goal-line stands (RZ, no TD)</option></select></label>
+        <label class="grow">Search <input id="fSearch" type="search" placeholder="player, team, keyword&hellip;"></label>
+      </div>
+      <p class="count" id="playCount"></p>
+      <div class="tablewrap"><table id="playTable">
+        <thead><tr><th>Wk</th><th>Opp</th><th>Qtr</th><th>Down</th><th>Field</th><th>Play</th><th>Yds</th><th>EPA</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Player cards</h2>
+    <p class="lede">Every defender with a recorded stat &mdash; 25 cards. Tackles from
+    play-by-play charting (cross-checked against PFR), pressures and coverage from PFR's
+    advanced charting, snaps from PFR snap counts. Click a column to sort.</p>
+    <div class="btnrow" id="posBtns">
+      <button data-g="" class="on">All</button><button data-g="DL">Defensive line</button><button data-g="LB">Linebackers</button><button data-g="DB">Secondary</button>
+    </div>
+    <div class="card"><div class="tablewrap"><table id="playerTable">
+      <thead><tr>
+        <th data-k="name">Player</th><th data-k="pos">Pos</th><th data-k="games">G</th>
+        <th data-k="snaps">Snaps</th><th data-k="snapPct">Snap%</th><th data-k="tackles">Tkl</th>
+        <th data-k="solo">Solo</th><th data-k="assist">Ast</th><th data-k="tfl">TFL</th>
+        <th data-k="sacks">Sacks</th><th data-k="qbh">QB hits</th><th data-k="pressures">Press.</th>
+        <th data-k="hurries">Hurr.</th><th data-k="knockdowns">KD</th><th data-k="blitzes">Blitz</th>
+        <th data-k="ints">INT</th><th data-k="ff">FF</th><th data-k="fr">FR</th>
+        <th data-k="targets">Tgt</th><th data-k="compAllowed">Comp all.</th><th data-k="missedTkl">Missed tkl</th>
+      </tr></thead><tbody></tbody>
+    </table></div></div>
+  </section>
+
+  <section>
+    <h2>Signature plays</h2>
+    <p class="lede">The three most valuable defensive plays of each game, by EPA.</p>
+    <div class="grid" id="signature"></div>
+  </section>
+
+  <section>
+    <h2>Game log</h2>
+    <p class="lede">The verified game-by-game record (Pro Football Reference, via v1),
+    with play-by-play EPA added.</p>
+    <div class="card"><div class="tablewrap"><table id="gameTable">
+      <thead><tr><th>Wk</th><th>Date</th><th>Opponent</th><th>Result</th><th>Pts all.</th>
+      <th>Yds all.</th><th>Pass yds</th><th>Rush yds</th><th>Sacks</th><th>Takeaways</th><th>Def EPA/play</th></tr></thead>
+      <tbody></tbody>
+    </table></div></div>
+  </section>
+
+  <section>
+    <h2>Then &amp; now</h2>
+    <p class="lede">The 2026 defense against its own history &mdash; last season, and the
+    2013 Legion of Boom. Per-game rates, so seasons of different lengths compare fairly.</p>
+    <div class="card"><div class="tablewrap"><table id="historyTable">
+      <thead><tr><th>Season</th><th>Games</th><th>Pts all./g</th><th>Yds all./g</th>
+      <th>Pass yds/g</th><th>Rush yds/g</th><th>Sacks</th><th>Sacks/g</th><th>INT</th></tr></thead>
+      <tbody></tbody>
+    </table></div></div>
+  </section>
+
+  <section>
+    <h2>Sources &amp; method</h2>
+    <div class="card prose" id="method"></div>
+  </section>
+
+  <footer>
+    <p>Open source (MIT). Not affiliated with the Seattle Seahawks or the NFL.
+    Statistics are factual data compiled from the sources above.
+    Built for poidh bounty base/1569.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="gametape.js"></script>
+</body>
+</html>

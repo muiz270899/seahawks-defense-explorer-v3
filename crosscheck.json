@@ -1,0 +1,186 @@
+{
+ "scrimmage_plays_2026": 585,
+ "weeks_covered": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "third_down_converted_total": 44,
+ "epa_per_play_2026": -0.08,
+ "epa_per_play_2025_full": -0.09,
+ "success_rate_allowed_2026": 38.3,
+ "league": {
+  "epaRank": 5,
+  "sucRank": 1,
+  "yppRank": 1,
+  "explRank": 1,
+  "explRate": 8.0,
+  "ypp": 4.05,
+  "teams": 32
+ },
+ "pass_plays_with_location": 306,
+ "team_def_snaps_total": 616,
+ "player_cards": 25,
+ "pbp_sacks_total": 27.0,
+ "pbp_qbh_total": 69,
+ "adv_pressures_total": 109,
+ "adv_tackles_total": 581,
+ "v1": {
+  "pointsAllowed": 175,
+  "totalYardsAllowed": 2361,
+  "sacks": 27,
+  "takeaways": 13,
+  "interceptions": 8,
+  "fumbleRecoveries": 5,
+  "pressures": 108,
+  "hurries": 37,
+  "qbHits": 69,
+  "knockdowns": 44
+ },
+ "pbp": {
+  "pointsAllowed": 175,
+  "scrimmageYards": 2369,
+  "sacks": 27,
+  "interceptions": 8,
+  "defFumbleRecoveries": 3
+ },
+ "player_xcheck": [
+  {
+   "name": "Ernest Jones",
+   "tackles_v2": 98,
+   "tackles_v1": 98,
+   "advstats_tackles": 98,
+   "sacks_v2": 3.0,
+   "sacks_v1": 3.0,
+   "ints_v2": 1,
+   "ints_v1": 1
+  },
+  {
+   "name": "Devon Witherspoon",
+   "tackles_v2": 60,
+   "tackles_v1": 60,
+   "advstats_tackles": 60,
+   "sacks_v2": 2.0,
+   "sacks_v1": 2.0,
+   "ints_v2": 0,
+   "ints_v1": 0
+  },
+  {
+   "name": "Drake Thomas",
+   "tackles_v2": 53,
+   "tackles_v1": 53,
+   "advstats_tackles": 53,
+   "sacks_v2": 1.0,
+   "sacks_v1": 1.0,
+   "ints_v2": 1,
+   "ints_v1": 1
+  },
+  {
+   "name": "Julian Love",
+   "tackles_v2": 42,
+   "tackles_v1": 43,
+   "advstats_tackles": 42,
+   "sacks_v2": 0.0,
+   "sacks_v1": 0.0,
+   "ints_v2": 2,
+   "ints_v1": 2
+  },
+  {
+   "name": "Nick Emmanwori",
+   "tackles_v2": 41,
+   "tackles_v1": 41,
+   "advstats_tackles": 41,
+   "sacks_v2": 2.0,
+   "sacks_v1": 2.0,
+   "ints_v2": 0,
+   "ints_v1": 0
+  },
+  {
+   "name": "Josh Jobe",
+   "tackles_v2": 39,
+   "tackles_v1": 39,
+   "advstats_tackles": 39,
+   "sacks_v2": 0.0,
+   "sacks_v1": 0.0,
+   "ints_v2": 1,
+   "ints_v1": 1
+  },
+  {
+   "name": "Byron Murphy II",
+   "tackles_v2": 36,
+   "tackles_v1": 36,
+   "advstats_tackles": 32,
+   "sacks_v2": 5.0,
+   "sacks_v1": 5.0,
+   "ints_v2": 0,
+   "ints_v1": 0
+  },
+  {
+   "name": "Derick Hall",
+   "tackles_v2": 27,
+   "tackles_v1": 27,
+   "advstats_tackles": 27,
+   "sacks_v2": 4.0,
+   "sacks_v1": 4.0,
+   "ints_v2": 0,
+   "ints_v1": 0
+  },
+  {
+   "name": "DeMarcus Lawrence",
+   "tackles_v2": 26,
+   "tackles_v1": 26,
+   "advstats_tackles": 26,
+   "sacks_v2": 2.0,
+   "sacks_v1": 2.0,
+   "ints_v2": 0,
+   "ints_v1": 0
+  },
+  {
+   "name": "Leonard Williams",
+   "tackles_v2": 25,
+   "tackles_v1": 25,
+   "advstats_tackles": 25,
+   "sacks_v2": 3.0,
+   "sacks_v1": 3.0,
+   "ints_v2": 0,
+   "ints_v1": 0
+  },
+  {
+   "name": "Ty Okada",
+   "tackles_v2": 23,
+   "tackles_v1": 23,
+   "advstats_tackles": 23,
+   "sacks_v2": 0.0,
+   "sacks_v1": 0.0,
+   "ints_v2": 1,
+   "ints_v1": 1
+  },
+  {
+   "name": "Jarran Reed",
+   "tackles_v2": 20,
+   "tackles_v1": 20,
+   "advstats_tackles": 1,
+   "sacks_v2": 1.0,
+   "sacks_v1": 1.0,
+   "ints_v2": 0,
+   "ints_v1": 0
+  },
+  {
+   "name": "Nehemiah Pritchett",
+   "tackles_v2": 14,
+   "tackles_v1": 17,
+   "advstats_tackles": 16,
+   "sacks_v2": 0.0,
+   "sacks_v1": 0.0,
+   "ints_v2": 2,
+   "ints_v1": 2
+  }
+ ]
+}
