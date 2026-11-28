@@ -308,8 +308,8 @@ const fieldOf = p => p.yl === null ? "—" : p.yl > 50 ? `${p.opp} ${100 - p.yl}
   document.querySelector("#historyTable tbody").innerHTML = D.historyV1.map(h =>
     `<tr><td>${esc(h.label)}</td><td>${h.games}</td><td>${fmt(h.pointsAllowedPerGame, 1)}</td>
      <td>${fmt(h.yardsAllowedPerGame, 1)}</td><td>${fmt(h.passYardsAllowedPerGame, 1)}</td>
-     <td>${fmt(h.rushYardsAllowedPerGame, 1)}</td><td>${h.sacks}</td>
-     <td>${fmt(h.sacksPerGame, 1)}</td><td>${h.interceptions}</td></tr>`).join("");
+     <td>${fmt(h.rushYardsAllowedPerGame, 1)}</td><td>${fmt(h.sacks, 0)}</td>
+     <td>${fmt(h.sacksPerGame, 1)}</td><td>${fmt(h.interceptions, 0)}</td></tr>`).join("");
 })();
 
 /* ---------- drive outcomes ---------- */
