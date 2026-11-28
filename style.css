@@ -108,3 +108,15 @@ h1 .v3{color:var(--green)}
 #splits table{font-size:12.5px}
 #splits th,#splits td{padding:5px 6px}
 #splits td:first-child{white-space:normal}
+
+/* game tape week buttons: uniform grid, equal widths on every screen */
+#gtBtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#gtBtns button{width:100%;text-align:center;padding:7px 6px}
+@media(min-width:641px){#gtBtns{grid-template-columns:repeat(5,1fr)}}
+
+/* tiles: pin the rank and source lines to the bottom so rows line up evenly */
+.tile{display:flex;flex-direction:column}
+.tile .rk{margin-top:auto;padding-top:4px}
+
+/* splits cards: cap the EPA bar so the widest row cannot push out the last column */
+#splits .bar{max-width:40px}
