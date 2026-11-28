@@ -103,3 +103,8 @@ h1 .v3{color:var(--green)}
   .tile .big{font-size:22px}
   th,td{padding:5px 6px}
 }
+
+/* splits cards: fit all five columns inside the card, no sideways scrolling */
+#splits table{font-size:12.5px}
+#splits th,#splits td{padding:5px 6px}
+#splits td:first-child{white-space:normal}
