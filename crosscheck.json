@@ -1,5 +1,5 @@
 {
- "scrimmage_plays_2026": 585,
+ "scrimmage_plays_2026": 584,
  "weeks_covered": [
   1,
   2,
@@ -15,9 +15,9 @@
  "third_down_converted_total": 44,
  "epa_per_play_2026": -0.08,
  "epa_per_play_2025_full": -0.09,
- "success_rate_allowed_2026": 38.3,
+ "success_rate_allowed_2026": 38.2,
  "league": {
-  "epaRank": 5,
+  "epaRank": 4,
   "sucRank": 1,
   "yppRank": 1,
   "explRank": 1,
@@ -46,7 +46,7 @@
  },
  "pbp": {
   "pointsAllowed": 175,
-  "scrimmageYards": 2369,
+  "scrimmageYards": 2367,
   "sacks": 27,
   "interceptions": 8,
   "defFumbleRecoveries": 3

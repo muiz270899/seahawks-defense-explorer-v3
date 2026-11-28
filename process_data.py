@@ -47,7 +47,11 @@ def r2(x):
 
 def load_sea_def(year):
     df = pd.read_csv(f"{RAW}/pbp_{year}.csv.gz", usecols=PBP_COLS, low_memory=False)
-    df = df[(df.defteam == "SEA") & (df.play_type.isin(["pass", "run"]))]
+    # down.notna() excludes two-point conversion tries (nflverse gives them no
+    # down; they are post-touchdown tries like extra points, not scrimmage
+    # plays). 2026: exactly one, a Week 5 SF completion. Cross-check 2026-11-28.
+    df = df[(df.defteam == "SEA") & (df.play_type.isin(["pass", "run"])) &
+            (df.down.notna())]
     return df.sort_values(["week", "game_id", "play_id"]).reset_index(drop=True)
 
 
@@ -182,11 +186,11 @@ pbp_all = pd.read_csv(f"{RAW}/pbp_2026.csv.gz",
                       usecols=["defteam", "play_type", "epa", "success",
                                "yards_gained", "week", "game_id", "posteam",
                                "total_home_score", "total_away_score",
-                               "home_team", "season_type"],
+                               "home_team", "season_type", "down"],
                       low_memory=False)
 scr_all = pbp_all[(pbp_all.season_type == "REG") &
                   (pbp_all.play_type.isin(["pass", "run"])) &
-                  (pbp_all.defteam.notna())]
+                  (pbp_all.defteam.notna()) & (pbp_all.down.notna())]
 expl = ((scr_all.play_type == "pass") & (scr_all.yards_gained >= 15)) | \
        ((scr_all.play_type == "run") & (scr_all.yards_gained >= 10))
 scr_all = scr_all.assign(expl=expl)
@@ -399,7 +403,7 @@ checks["player_xcheck"] = player_xcheck
 # ---------- assemble ----------
 data = {
     "meta": {
-        "generated": "2026-11-27",
+        "generated": "2026-11-28",
         "coverage": "2026 regular season, Weeks 1-10 (10 games; Week 11 bye; "
                     "Seattle's Week 12 game had not been played when nflverse "
                     "published this data on Nov 26, 2026)",
@@ -407,7 +411,8 @@ data = {
         "playDefinition": "Scrimmage plays only (play_type pass or run) with "
                           "Seattle as the defensive team in nflverse "
                           "play-by-play. Excludes punts, kickoffs, field goals, "
-                          "extra points, kneels and no-play penalties.",
+                          "extra points, two-point conversion tries, kneels and "
+                          "no-play penalties.",
     },
     "teamV1": td,
     "gamesV1": v1["games"],
