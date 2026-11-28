@@ -120,3 +120,11 @@ h1 .v3{color:var(--green)}
 
 /* splits cards: cap the EPA bar so the widest row cannot push out the last column */
 #splits .bar{max-width:40px}
+
+/* phones: tighten the splits tables and drop the decorative bar column so
+   every value column fits the card without sideways scrolling */
+@media(max-width:640px){
+  #splits table{font-size:11.5px}
+  #splits th,#splits td{padding:4px 4px}
+  #splits td:nth-child(3),#splits th:nth-child(3){display:none}
+}
