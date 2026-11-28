@@ -312,15 +312,41 @@ const fieldOf = p => p.yl === null ? "—" : p.yl > 50 ? `${p.opp} ${100 - p.yl}
      <td>${fmt(h.sacksPerGame, 1)}</td><td>${h.interceptions}</td></tr>`).join("");
 })();
 
+/* ---------- drive outcomes ---------- */
+(function drives() {
+  const v = D.drives;
+  if (!v) return;
+  const tiles = [
+    { big: v.n, lab: "Opponent drives faced", rk: "Weeks 1–10, all 10 games", src: "nflverse" },
+    { big: fmt(v.scorelessPct, 1) + "%", lab: "Drives ending scoreless", rk: `${v.scoreless} of ${v.n} drives`, src: "nflverse", g: 1 },
+    { big: v.threeAndOut, lab: "Three-and-outs forced", rk: `${fmt(v.threePct, 1)}% of drives`, src: "nflverse", g: 1 },
+    { big: fmt(v.ptsPerDrive), lab: "Points allowed / drive", rk: "175 points on 112 drives", src: "nflverse", g: 1 },
+    { big: fmt(v.epaPerDrive), lab: "Defensive EPA / drive", rk: "Scrimmage plays only", src: "nflverse", g: 1 },
+  ];
+  $("#driveTiles").innerHTML = tiles.map(x =>
+    `<div class="tile${x.g ? " g" : ""}"><div class="big">${x.big}</div>
+     <div class="lab">${x.lab}</div><div class="rk">${x.rk}</div>
+     <div class="src">${x.src}</div></div>`).join("");
+  const rows = v.outcomes.map(o =>
+    `<tr><td>${esc(o.result)}</td><td>${o.n}</td><td>${fmt(o.pct, 1)}%</td></tr>`).join("");
+  $("#driveTable").innerHTML = `<div class="tablewrap"><table>
+    <thead><tr><th>How the drive ended</th><th>Drives</th><th>Share</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <p class="note">A three-and-out is a drive ending in a punt after at most three
+    scrimmage plays without a first down. Drive points are the offense's score change
+    across the possession; summed over all 112 drives they come to exactly 175, the
+    PFR-verified points allowed.</p>`;
+})();
+
 /* ---------- sources & method ---------- */
 (function method() {
   const srcList = D.sourcesV1.map(s =>
     `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("");
   $("#method").innerHTML = `
   <p><strong>What counts as a defensive snap here:</strong> ${esc(D.meta.playDefinition)}
-  That is 585 plays. Pro Football Reference counts 590 plays faced because it also charges
-  the defense for plays nullified by penalty and a handful of other snaps; both counts are
-  shown rather than blended.</p>
+  That is 584 plays. Pro Football Reference counts 590 plays faced because it also charges
+  the defense for plays nullified by penalty, two-point conversion tries and a handful of
+  other snaps; both counts are shown rather than blended.</p>
   <p><strong>Play-by-play layer (new in v2):</strong> nflverse play-by-play for the 2026
   season (published Nov 26, 2026), filtered to Seattle as the defensive team. EPA, success,
   target location, air yards, sacks, hits and tackles are charted from it. The 2025
@@ -338,8 +364,8 @@ const fieldOf = p => p.yl === null ? "—" : p.yl > 50 ? `${p.opp} ${100 - p.yl}
     <li>Sacks: <strong>27 — exact</strong>, in both sources, and for every one of the 13
     cross-checkable players individually.</li>
     <li>Interceptions: <strong>8 — exact.</strong></li>
-    <li>Yards: play-by-play sums to 2,369 scrimmage yards vs PFR's 2,361 — a known
-    8-yard (0.3%) scoring difference on a few fumble/lateral plays (Weeks 3, 5, 6, 8).
+    <li>Yards: play-by-play sums to 2,367 scrimmage yards vs PFR's 2,361 — a known
+    6-yard (0.3%) scoring difference on a few fumble/lateral plays (Weeks 3, 5, 6, 8).
     The headline tiles use PFR's 236.1 yards/game.</li>
     <li>Takeaways: 11 of PFR's 13 came on scrimmage defensive plays (8 INT + 3 fumble
     recoveries). The other 2 were special-teams recoveries of muffed punts

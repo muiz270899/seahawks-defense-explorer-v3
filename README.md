@@ -18,13 +18,16 @@ the **Game Tape**: a per-game, snap-by-snap film view of all 10 games.
   biggest loss.
 - **Headline tiles** — points allowed per game (17.5, NFL #4), yards allowed per game
   (236.1, NFL #1), sacks (27) and takeaways (13) from Pro Football Reference, next to
-  play-by-play metrics computed across all 32 defenses: defensive EPA/play (−0.08, #5),
-  offensive success rate allowed (38.3%, **#1**), yards allowed per play (4.05, **#1**),
+  play-by-play metrics computed across all 32 defenses: defensive EPA/play (−0.08, #4),
+  offensive success rate allowed (38.2%, **#1**), yards allowed per play (4.05, **#1**),
   explosive-play rate allowed (8.0%, **#1**).
-- **Play explorer** — all **585 defensive scrimmage plays** (Weeks 1–10), searchable by
+- **Play explorer** — all **584 defensive scrimmage plays** (Weeks 1–10), searchable by
   the official play description and filterable by game, down, quarter, field zone, score
   situation, play type and event (sacks, interceptions, takeaways, goal-line stands),
   each with its EPA.
+- **Drive outcomes** — all **112 opponent drives**: 70.5% ended scoreless, 34
+  three-and-outs forced, 1.56 points allowed per drive, −0.42 defensive EPA per
+  drive; the drive points reconcile exactly with the 175 points allowed.
 - **Target map** — all 306 pass attempts with a recorded target location, plotted by
   direction (left / middle / right) and air yards, color-coded by result, plus a
   location × depth grid with completion % and EPA.
@@ -58,14 +61,14 @@ Primary sources:
 ### Definitions and cross-checks (the short version)
 
 A "defensive snap" here is a scrimmage play (pass or run) with Seattle as the defensive
-team in nflverse play-by-play: **585 plays**. PFR counts 590 plays faced because it also
-charges the defense for penalty-nullified plays and a few other snaps; both numbers are
-shown rather than blended.
+team in nflverse play-by-play: **584 plays**. PFR counts 590 plays faced because it also
+charges the defense for penalty-nullified plays, two-point conversion tries and a few
+other snaps; both numbers are shown rather than blended.
 
 Cross-checked against the PFR-verified v1 totals: points allowed **175 — exact**;
 sacks **27 — exact** (team and every cross-checkable player); interceptions **8 — exact**;
 third-down conversions **44 of 138 — exact**. Known, documented differences: play-by-play
-yardage sums to 2,369 vs PFR's 2,361 (8 yards, 0.3%, on a few fumble/lateral plays);
+yardage sums to 2,367 vs PFR's 2,361 (6 yards, 0.3%, on a few fumble/lateral plays);
 2 of PFR's 13 takeaways were special-teams muffed-punt recoveries (Weeks 4–5), not
 defensive snaps; the weekly PFR pressure file sums to 109 vs 108 on PFR's team page;
 tackles for Julian Love (42 vs 43) and Nehemiah Pritchett (14 vs 17) differ slightly

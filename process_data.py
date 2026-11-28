@@ -400,6 +400,63 @@ for p in players:
             "ints_v1": v1p["interceptions"]})
 checks["player_xcheck"] = player_xcheck
 
+# ---------- drives (all play types, SEA on defense; added 2026-11-28) ----------
+DR_COLS = ["game_id", "week", "fixed_drive", "fixed_drive_result", "posteam",
+           "defteam", "play_type", "down", "epa", "first_down", "posteam_score",
+           "home_team", "total_home_score", "total_away_score", "play_id"]
+dpb = pd.read_csv(f"{RAW}/pbp_2026.csv.gz", usecols=DR_COLS, low_memory=False)
+dsea = dpb[dpb.defteam == "SEA"].copy()
+dsea["is_scr"] = dsea.play_type.isin(["pass", "run"]) & dsea.down.notna()
+dsea["epa_scr"] = dsea.epa.where(dsea.is_scr, 0.0)
+# first downs for the three-and-out test are counted on ALL rows: a first
+# down awarded by a defensive penalty sits on a no_play row (e.g. Week 9 vs
+# ARI, drive 6) and such a drive is NOT a three-and-out.
+dsea["fd_scr"] = dsea.first_down
+opp_final = {}
+for gid, gg in dsea.groupby("game_id"):
+    opp = gg.posteam.iloc[0]
+    home = gg.home_team.iloc[0]
+    allg = dpb[dpb.game_id == gid]
+    opp_final[gid] = allg.total_home_score.max() if opp == home \
+        else allg.total_away_score.max()
+drows = dsea.groupby(["game_id", "fixed_drive"]).agg(
+    result=("fixed_drive_result", "first"), week=("week", "first"),
+    n_scr=("is_scr", "sum"), fds=("fd_scr", "sum"),
+    epa_scr=("epa_scr", "sum"),
+    start=("posteam_score", "first")).reset_index()
+drows = drows.sort_values(["game_id", "fixed_drive"]).reset_index(drop=True)
+drows["next_start"] = drows.groupby("game_id").start.shift(-1)
+drows["pts"] = [(ns if pd.notna(ns) else opp_final[g]) - st
+                for ns, st, g in zip(drows.next_start, drows.start,
+                                     drows.game_id)]
+OUT_LABEL = {"Punt": "Punt forced", "Touchdown": "Touchdown allowed",
+             "Field goal": "Field goal allowed",
+             "Turnover": "Turnover (interception / fumble)",
+             "Missed field goal": "Missed field goal",
+             "Turnover on downs": "Stopped on downs",
+             "End of half": "End of half / game (clock)",
+             "Opp touchdown": "Ended by a Seattle defensive touchdown"}
+outcomes = [{"result": OUT_LABEL.get(r, r), "n": int(c),
+             "pct": round(100 * c / len(drows), 1)}
+            for r, c in drows.result.value_counts().items()]
+three = int(((drows.result == "Punt") & (drows.n_scr <= 3) &
+             (drows.fds == 0)).sum())
+drives = {
+    "n": int(len(drows)), "outcomes": outcomes,
+    "threeAndOut": three,
+    "threePct": round(100 * three / len(drows), 1),
+    "scoreless": int((drows.pts == 0).sum()),
+    "scorelessPct": round(100 * (drows.pts == 0).mean(), 1),
+    "ptsPerDrive": r2(drows.pts.mean()),
+    "epaPerDrive": r2(drows.epa_scr.sum() / len(drows)),
+    "byWeek": {int(k): int(v) for k, v in drows.groupby("week").size().items()},
+}
+# reconciliation: drive points must equal the PFR-verified 175 points allowed,
+# and touchdown drives must equal scrimmage touchdowns allowed
+assert int(drows.pts.sum()) == 175, int(drows.pts.sum())
+assert int((drows.result == "Touchdown").sum()) == int(sea.touchdown.sum())
+checks["drives"] = drives
+
 # ---------- assemble ----------
 data = {
     "meta": {
@@ -427,6 +484,7 @@ data = {
         checks["pbp"]["defFumbleRecoveries"],
     },
     "league": league,
+    "drives": drives,
     "weekly": weekly, "weekly2025": weekly25,
     "splits": splits, "targetGrid": tm,
     "signature": sig, "players": players, "plays": plays,

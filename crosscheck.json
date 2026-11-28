@@ -182,5 +182,68 @@
    "ints_v2": 2,
    "ints_v1": 2
   }
- ]
+ ],
+ "drives": {
+  "n": 112,
+  "outcomes": [
+   {
+    "result": "Punt forced",
+    "n": 55,
+    "pct": 49.1
+   },
+   {
+    "result": "Touchdown allowed",
+    "n": 17,
+    "pct": 15.2
+   },
+   {
+    "result": "Field goal allowed",
+    "n": 14,
+    "pct": 12.5
+   },
+   {
+    "result": "Turnover (interception / fumble)",
+    "n": 11,
+    "pct": 9.8
+   },
+   {
+    "result": "End of half / game (clock)",
+    "n": 8,
+    "pct": 7.1
+   },
+   {
+    "result": "Missed field goal",
+    "n": 3,
+    "pct": 2.7
+   },
+   {
+    "result": "Ended by a Seattle defensive touchdown",
+    "n": 2,
+    "pct": 1.8
+   },
+   {
+    "result": "Stopped on downs",
+    "n": 2,
+    "pct": 1.8
+   }
+  ],
+  "threeAndOut": 34,
+  "threePct": 30.4,
+  "scoreless": 79,
+  "scorelessPct": 70.5,
+  "ptsPerDrive": 1.56,
+  "epaPerDrive": -0.42,
+  "byWeek": {
+   "1": 9,
+   "2": 10,
+   "3": 14,
+   "4": 13,
+   "5": 14,
+   "6": 13,
+   "7": 8,
+   "8": 12,
+   "9": 9,
+   "10": 10
+  }
+ }
 }
